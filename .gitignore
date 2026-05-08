@@ -1,0 +1,11 @@
+# Source notes — kept local
+analysis.md
+
+# Local screenshots from build/test
+figma-*.png
+
+# Playwright MCP artifacts
+.playwright-mcp/
+
+# OS
+.DS_Store

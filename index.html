@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Figma (FIG) — Founder-led software in an AI-first world</title>
+<meta name="description" content="An interactive equity research note on Figma. Bucket 2: vulnerable but salvageable, with a credible path to winner status.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Paper & ink */
+  --paper:        #f6f1e6;
+  --paper-shade:  #ede6d4;
+  --paper-deep:   #e3d9c0;
+  --ink:          #1d1a13;
+  --ink-soft:     #4b443a;
+  --ink-faint:    #847c6c;
+  --rule:         #cdc3aa;
+  --rule-soft:    #ddd4bd;
+
+  /* Named scenario colors — STABLE throughout */
+  --bear:        #b8423d;
+  --base:        #4d5973;
+  --bull:        #3e6e4f;
+  --bear-tint:   #f0dcd8;
+  --base-tint:   #dde0eb;
+  --bull-tint:   #d8e7dd;
+
+  /* Figma multi-color brand cues — decorative only, used in hero shapes */
+  --fig-purple:  #a259ff;
+  --fig-red:     #f24e1e;
+  --fig-green:   #0acf83;
+  --fig-blue:    #1abcfe;
+  --fig-yellow:  #ffc940;
+
+  /* Stable metric colors */
+  --c-margin:    #b8423d;
+  --c-ndr:       #3e6e4f;
+  --c-cust10:    #2d4f7c;
+  --c-cust100:   #6b3a8e;
+  --c-revenue:   #1d1a13;
+
+  /* Type */
+  --serif: 'Newsreader', Charter, Georgia, serif;
+  --sans:  'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono:  'IBM Plex Mono', Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: var(--ink);
+  z-index: 100;
+  width: 0%;
+  transition: width 80ms linear;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+}
+
+.col {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.col-wide {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  min-height: 92vh;
+  padding: 88px 24px 80px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.hero-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+  z-index: 1;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 500;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.eyebrow span::before {
+  content: "·";
+  margin-right: 20px;
+  color: var(--rule);
+}
+
+.eyebrow span:first-child::before { display: none; }
+
+h1, .h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(40px, 7vw, 80px);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  margin-bottom: 36px;
+  text-wrap: balance;
+}
+
+h1 em, .h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.hero p.lede {
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.45;
+  margin-bottom: 24px;
+  text-wrap: pretty;
+  color: var(--ink-soft);
+  max-width: 640px;
+}
+
+.hero p.lede strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.hero-tagline {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px;
+}
+
+.tagline-cell {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.tagline-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.tagline-value {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ---------- SCENES ---------- */
+.scene {
+  padding: 96px 0;
+  border-top: 1px solid var(--rule);
+  position: relative;
+}
+
+.scene-header {
+  margin-bottom: 32px;
+}
+
+.scene-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 500;
+}
+
+.scene-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(30px, 4.4vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.018em;
+  margin: 14px 0 0;
+  text-wrap: balance;
+}
+
+.scene-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.body p {
+  margin-bottom: 1em;
+  text-wrap: pretty;
+}
+
+.body p strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.body em {
+  font-style: italic;
+}
+
+/* Stable-color number markers */
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.bear-c, span.bear { color: var(--bear); font-weight: 600; }
+.base-c, span.base { color: var(--base); font-weight: 600; }
+.bull-c, span.bull { color: var(--bull); font-weight: 600; }
+.margin-c { color: var(--c-margin); font-weight: 600; }
+.ndr-c { color: var(--c-ndr); font-weight: 600; }
+.cust10-c { color: var(--c-cust10); font-weight: 600; }
+.cust100-c { color: var(--c-cust100); font-weight: 600; }
+.rev-c { color: var(--c-revenue); font-weight: 700; }
+
+.pull {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.4;
+  border-left: 3px solid var(--ink);
+  padding: 6px 0 6px 24px;
+  margin: 36px 0;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* ---------- TENSION DIAGRAM ---------- */
+.tension {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin: 40px 0;
+  border: 1px solid var(--rule);
+}
+
+@media (max-width: 720px) {
+  .tension { grid-template-columns: 1fr; }
+}
+
+.tension-side {
+  padding: 32px 28px;
+  position: relative;
+}
+
+.tension-side.up {
+  background: var(--bull-tint);
+}
+
+.tension-side.down {
+  background: var(--bear-tint);
+  border-left: 1px solid var(--rule);
+}
+
+@media (max-width: 720px) {
+  .tension-side.down {
+    border-left: none;
+    border-top: 1px solid var(--rule);
+  }
+}
+
+.tension-arrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 500;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tension-side.up .tension-arrow { color: var(--bull); }
+.tension-side.down .tension-arrow { color: var(--bear); }
+
+.tension-claim {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+
+.tension-detail {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.tension-tools {
+  margin-top: 14px;
+}
+
+.tension-tools .pill {
+  display: inline-block;
+  padding: 3px 10px;
+  background: rgba(0,0,0,0.06);
+  margin: 2px 4px 2px 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  border-radius: 2px;
+  font-weight: 500;
+}
+
+.tension-side.up .tension-tools .pill { background: rgba(62,110,79,0.12); color: var(--bull); }
+.tension-side.down .tension-tools .pill { background: rgba(184,66,61,0.12); color: var(--bear); }
+
+/* ---------- SNAPSHOT ---------- */
+.snapshot {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin: 36px 0;
+}
+
+.snapshot-cell {
+  background: var(--paper);
+  padding: 22px 18px;
+}
+
+.snapshot-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.snapshot-value {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.snapshot-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-top: 8px;
+}
+
+/* ---------- SMALL MULTIPLES ---------- */
+.small-multiples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  margin: 36px 0;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+
+.small-mult {
+  background: var(--paper);
+  padding: 22px 20px 18px;
+  position: relative;
+}
+
+.small-mult-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.small-mult-title {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  line-height: 1.25;
+}
+
+.small-mult-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.small-mult-tag.up { color: var(--bull); }
+.small-mult-tag.down { color: var(--bear); }
+
+.small-mult svg {
+  width: 100%;
+  height: 70px;
+  display: block;
+  margin: 4px 0 8px;
+  overflow: visible;
+}
+
+.small-mult-foot {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.small-mult-now {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- PREDICT-THEN-REVEAL ---------- */
+.predict {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 36px 32px;
+  margin: 48px 0;
+  position: relative;
+}
+
+.predict::before {
+  content: "PREDICT, THEN REVEAL";
+  position: absolute;
+  top: -10px;
+  left: 24px;
+  background: var(--paper);
+  padding: 0 12px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--ink-faint);
+  font-weight: 500;
+}
+
+.predict-q {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 28px;
+  text-wrap: balance;
+  line-height: 1.3;
+}
+
+.predict-viz {
+  position: relative;
+  height: 140px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 20px;
+}
+
+.predict-viz svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.predict-control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+  margin: 16px 0 0;
+}
+
+@media (max-width: 600px) {
+  .predict-control { grid-template-columns: 1fr; }
+}
+
+.predict-slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.predict-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: var(--rule);
+  outline: none;
+  border-radius: 0;
+}
+
+.predict-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--c-margin);
+  cursor: pointer;
+  border-radius: 50%;
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--c-margin);
+}
+
+.predict-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: var(--c-margin);
+  cursor: pointer;
+  border-radius: 50%;
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--c-margin);
+}
+
+.predict-value {
+  font-family: var(--mono);
+  font-size: 24px;
+  font-weight: 600;
+  min-width: 70px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-margin);
+}
+
+.predict-reveal {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px dashed var(--rule);
+  display: none;
+  animation: fadeIn 0.7s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.predict.revealed .predict-reveal { display: block; }
+
+.predict-reveal-headline {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.predict-reveal-headline strong {
+  color: var(--c-margin);
+  font-weight: 600;
+}
+
+.predict-reveal-body {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.btn {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.btn:hover { background: var(--ink-soft); }
+.btn[disabled] { opacity: 0.4; cursor: not-allowed; }
+
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.btn.ghost:hover { background: var(--ink); color: var(--paper); }
+
+/* ---------- SCENARIO EXPLORER ---------- */
+.scenarios {
+  margin: 40px 0;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+}
+
+.scenario-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (max-width: 700px) {
+  .scenario-tabs { grid-template-columns: 1fr; }
+}
+
+.scenario-tab {
+  padding: 22px 22px 20px;
+  background: var(--paper-shade);
+  border: none;
+  border-right: 1px solid var(--rule);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--sans);
+  transition: background 200ms;
+  position: relative;
+  border-top: 3px solid transparent;
+  margin-top: -1px;
+}
+
+@media (max-width: 700px) {
+  .scenario-tab {
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  .scenario-tab:last-child { border-bottom: none; }
+}
+
+.scenario-tab:last-child { border-right: none; }
+
+.scenario-tab[aria-pressed="true"] { background: var(--paper); }
+
+.scenario-tab.bear[aria-pressed="true"] { border-top-color: var(--bear); }
+.scenario-tab.base[aria-pressed="true"] { border-top-color: var(--base); }
+.scenario-tab.bull[aria-pressed="true"] { border-top-color: var(--bull); }
+
+.scenario-tab-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.scenario-tab.bear .scenario-tab-label { color: var(--bear); }
+.scenario-tab.base .scenario-tab-label { color: var(--base); }
+.scenario-tab.bull .scenario-tab-label { color: var(--bull); }
+
+.scenario-tab-headline {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.scenario-body {
+  padding: 36px 32px;
+}
+
+@media (max-width: 700px) {
+  .scenario-body { padding: 28px 22px; }
+}
+
+.scenario-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 36px;
+}
+
+@media (max-width: 800px) {
+  .scenario-grid { grid-template-columns: 1fr; gap: 28px; }
+}
+
+.scenario-chart-wrap {
+  position: relative;
+}
+
+.scenario-chart-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.scenario-chart svg {
+  width: 100%;
+  height: 280px;
+  overflow: visible;
+}
+
+.scenario-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.stat-row {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 14px;
+}
+
+.stat-row:last-of-type { border-bottom: none; padding-bottom: 0; }
+
+.stat-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.stat-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-top: 4px;
+}
+
+.scenario-bottom {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+@media (max-width: 700px) {
+  .scenario-bottom { grid-template-columns: 1fr; gap: 24px; }
+}
+
+.scenario-must h4, .scenario-equity h4 {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.scenario-must ul {
+  list-style: none;
+  padding: 0;
+}
+
+.scenario-must li {
+  padding: 8px 0 8px 22px;
+  position: relative;
+  font-size: 14.5px;
+  line-height: 1.5;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.scenario-must li:first-child { border-top: none; }
+
+.scenario-must li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  font-family: var(--mono);
+  color: var(--ink-faint);
+}
+
+.scenario-tab.bear[aria-pressed="true"] ~ * .scenario-must li::before,
+.bear-active .scenario-must li::before { color: var(--bear); }
+.base-active .scenario-must li::before { color: var(--base); }
+.bull-active .scenario-must li::before { color: var(--bull); }
+
+.equity-headline {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+
+.bear-active .equity-headline { color: var(--bear); }
+.base-active .equity-headline { color: var(--base); }
+.bull-active .equity-headline { color: var(--bull); }
+
+.equity-detail {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin-top: 12px;
+}
+
+.scenario-key {
+  margin-top: 20px;
+  display: flex;
+  gap: 18px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.scenario-key span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-faint);
+}
+
+.scenario-key .swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.scenario-key .swatch.bear { background: var(--bear); }
+.scenario-key .swatch.base { background: var(--base); }
+.scenario-key .swatch.bull { background: var(--bull); }
+
+/* ---------- COMPETE ---------- */
+.compete {
+  margin: 40px 0;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.compete-row {
+  border-bottom: 1px solid var(--rule);
+}
+
+.compete-row:last-child { border-bottom: none; }
+
+.compete-head {
+  display: grid;
+  grid-template-columns: 240px 1fr auto;
+  align-items: center;
+  padding: 22px 24px;
+  cursor: pointer;
+  background: var(--paper);
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  transition: background 180ms;
+  gap: 16px;
+}
+
+.compete-head:hover { background: var(--paper-shade); }
+.compete-row.open .compete-head { background: var(--paper-shade); }
+
+.compete-class {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.compete-examples {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-faint);
+  font-weight: 500;
+}
+
+.compete-toggle {
+  font-family: var(--mono);
+  font-size: 22px;
+  color: var(--ink-faint);
+  transition: transform 200ms;
+  width: 22px;
+  text-align: center;
+  font-weight: 400;
+}
+
+.compete-row.open .compete-toggle { transform: rotate(45deg); color: var(--ink); }
+
+.compete-detail {
+  display: none;
+  padding: 0 24px 28px;
+  background: var(--paper-shade);
+}
+
+.compete-row.open .compete-detail { display: block; }
+
+.compete-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  padding-top: 8px;
+}
+
+@media (max-width: 700px) {
+  .compete-detail-grid { grid-template-columns: 1fr; }
+  .compete-head { grid-template-columns: 1fr auto; gap: 12px; }
+  .compete-examples { display: none; }
+}
+
+.compete-side h5 {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.compete-side.attack h5 { color: var(--bear); }
+.compete-side.defense h5 { color: var(--bull); }
+
+.compete-side p {
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.compete-view {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: var(--paper);
+  border-left: 3px solid var(--ink);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+/* ---------- STORY CARD ---------- */
+.story-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin: 40px 0;
+  border: 1px solid var(--rule);
+}
+
+@media (max-width: 720px) {
+  .story-card { grid-template-columns: 1fr; }
+}
+
+.tells, .tripwires {
+  padding: 32px 28px;
+}
+
+.tells {
+  background: var(--bull-tint);
+  border-right: 1px solid var(--rule);
+}
+
+.tripwires { background: var(--bear-tint); }
+
+@media (max-width: 720px) {
+  .tells { border-right: none; border-bottom: 1px solid var(--rule); }
+}
+
+.tells-tag, .tripwires-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.tells-tag { color: var(--bull); }
+.tripwires-tag { color: var(--bear); }
+
+.tells h4, .tripwires h4 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.25;
+  margin-bottom: 24px;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.signal-list {
+  list-style: none;
+  padding: 0;
+}
+
+.signal-list li {
+  padding: 14px 0;
+  border-top: 1px solid rgba(0,0,0,0.1);
+  font-size: 14.5px;
+  line-height: 1.5;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 8px;
+}
+
+.signal-list li:first-child { border-top: 1px solid rgba(0,0,0,0.18); }
+
+.signal-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  font-weight: 600;
+  padding-top: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- SCORECARD ---------- */
+.scorecard {
+  margin: 36px 0;
+}
+
+.score-row {
+  display: grid;
+  grid-template-columns: 220px 1fr 60px;
+  gap: 20px;
+  align-items: center;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.score-row:last-child { border-bottom: 1px solid var(--rule); }
+
+.score-label {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.score-bar {
+  height: 16px;
+  background: var(--paper-shade);
+  border: 1px solid var(--rule);
+  position: relative;
+  overflow: hidden;
+}
+
+.score-fill {
+  height: 100%;
+  background: var(--ink);
+  width: 0%;
+  transition: width 1.2s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.score-fill.high { background: var(--bull); }
+.score-fill.mid { background: var(--base); }
+.score-fill.low { background: var(--bear); }
+
+.score-num {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  .score-row { grid-template-columns: 1fr 60px; }
+  .score-bar { grid-column: 1 / -1; }
+}
+
+/* ---------- BUCKET TRANSITION ---------- */
+.bucket {
+  margin: 56px 0 36px;
+  padding: 36px 32px;
+  background: var(--paper-shade);
+  border: 1px solid var(--rule);
+}
+
+.bucket-arrow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.bucket-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.bucket-tag.now {
+  background: transparent;
+  color: var(--base);
+  border: 1px solid var(--base);
+}
+
+.bucket-tag.future {
+  background: var(--bull);
+  color: var(--paper);
+}
+
+.bucket-arrow-glyph {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--ink-faint);
+}
+
+.bucket h4 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin-bottom: 18px;
+  text-wrap: balance;
+}
+
+.bucket h4 em {
+  font-style: italic;
+  color: var(--bull);
+  font-weight: 600;
+}
+
+.bucket-criteria {
+  list-style: none;
+  padding: 0;
+}
+
+.bucket-criteria li {
+  padding: 10px 0 10px 24px;
+  position: relative;
+  font-size: 15px;
+  line-height: 1.5;
+  border-top: 1px solid var(--rule);
+}
+
+.bucket-criteria li:first-child { border-top: 1px solid var(--rule); }
+
+.bucket-criteria li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  font-family: var(--mono);
+  color: var(--bull);
+  font-weight: 600;
+}
+
+/* ---------- CALLOUT ---------- */
+.callout {
+  margin: 36px 0;
+  padding: 24px 28px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ink);
+}
+
+.callout-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.callout-body {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* ---------- VERDICT BOX ---------- */
+.verdict {
+  margin: 40px 0;
+  padding: 32px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+}
+
+.verdict-row {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+  align-items: start;
+}
+
+.verdict-row:first-child { border-top: none; padding-top: 0; }
+.verdict-row:last-child { padding-bottom: 0; }
+
+.verdict-q {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.verdict-a {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.verdict-a strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (max-width: 700px) {
+  .verdict-row { grid-template-columns: 1fr; gap: 8px; }
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  padding: 80px 24px 100px;
+  border-top: 1px solid var(--rule);
+  background: var(--paper-shade);
+}
+
+footer .col {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+  line-height: 1.7;
+}
+
+.footer-rule {
+  height: 1px;
+  background: var(--rule);
+  margin: 24px 0;
+}
+
+footer h5 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+footer p {
+  margin-bottom: 14px;
+}
+
+footer .disclaimer {
+  font-style: italic;
+  margin-top: 20px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+footer a {
+  color: var(--ink-soft);
+  text-decoration-color: var(--ink-faint);
+}
+
+/* ---------- ACCESSIBILITY ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+button:focus-visible, [role="button"]:focus-visible, input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* SVG defaults */
+svg text {
+  font-family: var(--mono);
+  font-size: 11px;
+  fill: var(--ink-faint);
+  font-weight: 500;
+}
+
+svg .axis-line, svg .grid-line {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+svg .grid-line { stroke-dasharray: 2 3; }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <svg class="hero-shapes" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <!-- Figma-coded geometric vocabulary, used as ambient brand cue -->
+    <circle cx="1080" cy="180" r="140" fill="var(--fig-purple)" opacity="0.16"/>
+    <rect x="60" y="540" width="160" height="160" fill="var(--fig-yellow)" opacity="0.22"/>
+    <circle cx="180" cy="200" r="60" fill="var(--fig-red)" opacity="0.18"/>
+    <path d="M 1000,640 L 1140,640 L 1070,520 Z" fill="var(--fig-green)" opacity="0.16"/>
+    <circle cx="980" cy="700" r="48" fill="var(--fig-blue)" opacity="0.20"/>
+    <rect x="800" y="60" width="80" height="80" fill="var(--fig-red)" opacity="0.12" transform="rotate(15 840 100)"/>
+  </svg>
+  <div class="hero-content">
+    <div class="eyebrow">
+      <span>Equity research note</span>
+      <span>May 2026</span>
+      <span>Reading time ~9 min</span>
+    </div>
+
+    <h1>
+      Figma is not<br>
+      <em>safe SaaS.</em>
+    </h1>
+
+    <p class="lede">
+      It's also not fake-cheap dashboard SaaS.
+    </p>
+
+    <p class="lede">
+      Figma is a <strong>vulnerable-but-salvageable</strong> company with a credible path to winner status — <em>if</em> it proves it becomes the agent-native visual product-creation layer, not merely a seat-based design tool with AI features.
+    </p>
+
+    <p class="lede">
+      AI multiplies the prototypes, variants, and experiments flowing through product teams. That helps Figma if it becomes the shared canvas. AI also lets PMs and engineers go straight from prompt to code in <span class="bear-c">Lovable, v0, Cursor, Claude Code</span>. That weakens it.
+    </p>
+
+    <div class="hero-tagline">
+      <div class="tagline-cell">
+        <div class="tagline-label">Bucket</div>
+        <div class="tagline-value">2 — vulnerable but salvageable</div>
+      </div>
+      <div class="tagline-cell">
+        <div class="tagline-label">Classification</div>
+        <div class="tagline-value">Hybrid transition story</div>
+      </div>
+      <div class="tagline-cell">
+        <div class="tagline-label">Confidence</div>
+        <div class="tagline-value">Medium</div>
+      </div>
+      <div class="tagline-cell">
+        <div class="tagline-label">Position</div>
+        <div class="tagline-value">High-priority watchlist</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCENE 02 — TENSION ============ -->
+<section class="scene">
+  <div class="col">
+    <header class="scene-header">
+      <div class="scene-num">Scene 02 · The setup</div>
+      <h2 class="scene-title">Two forces pull <em>at the same time</em>.</h2>
+    </header>
+    <div class="body">
+      <p>Whether Figma wins depends on which dominates. The strategy is to make the canvas the place where both forces converge — humans and agents both editing the same shared object.</p>
+    </div>
+  </div>
+
+  <div class="col-wide">
+    <div class="tension">
+      <div class="tension-side up">
+        <div class="tension-arrow">↗ Good for Figma</div>
+        <div class="tension-claim">AI multiplies the work flowing through product teams.</div>
+        <p class="tension-detail">Every PM, founder, marketer, and engineer can now generate prototypes. Make weekly active users were up <span class="bull-c num">+70% QoQ</span>. More than <span class="bull-c num">75%</span> of customers above $10k ARR consume AI credits weekly.</p>
+        <div class="tension-tools">
+          <span class="pill">Make</span>
+          <span class="pill">Dev Mode</span>
+          <span class="pill">MCP server</span>
+          <span class="pill">Design systems</span>
+        </div>
+      </div>
+      <div class="tension-side down">
+        <div class="tension-arrow">↘ Bad for Figma</div>
+        <div class="tension-claim">AI bypasses the canvas entirely.</div>
+        <p class="tension-detail">PMs go straight from prompt to working app. Engineers iterate UI in code. Vercel's v0 ships production deployments from prompts. Anthropic's Claude Design (April 2026) targets visual creation. None of them require a Figma file.</p>
+        <div class="tension-tools">
+          <span class="pill">Lovable</span>
+          <span class="pill">v0</span>
+          <span class="pill">Replit</span>
+          <span class="pill">Cursor</span>
+          <span class="pill">Claude Code</span>
+          <span class="pill">Claude Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="body">
+      <p class="pull">The bull case isn't "Figma adds AI." That's commodity. The bull case is that AI creates so much software, product teams need a shared, visual, governable place where humans and agents can inspect, refine, version, approve, and systematize what gets created.</p>
+      <p>Figma's bet is that it becomes that place. Today's price says the market doubts it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCENE 03 — WHAT YOU'RE BUYING ============ -->
+<section class="scene">
+  <div class="col">
+    <header class="scene-header">
+      <div class="scene-num">Scene 03 · The numbers</div>
+      <h2 class="scene-title">What you're <em>actually buying.</em></h2>
+    </header>
+    <div class="body">
+      <p>Figma priced its IPO at <span class="num">$33</span> in 2025, traded above <span class="num">$100</span> on day one — implying about <span class="num">$50B</span> of market cap — and is now below <span class="num">$20</span>. The market is pricing four things at once: IPO valuation excess, AI seat compression, AI inference costs, and post-IPO dilution.</p>
+    </div>
+  </div>
+
+  <div class="col-wide">
+    <div class="snapshot">
+      <div class="snapshot-cell">
+        <div class="snapshot-label">FY2025 Revenue</div>
+        <div class="snapshot-value">$1.06B</div>
+        <div class="snapshot-sub">+41% YoY</div>
+      </div>
+      <div class="snapshot-cell">
+        <div class="snapshot-label">FY2026 Guide</div>
+        <div class="snapshot-value">$1.37B</div>
+        <div class="snapshot-sub">~30% YoY</div>
+      </div>
+      <div class="snapshot-cell">
+        <div class="snapshot-label">Market cap</div>
+        <div class="snapshot-value">$9.2B</div>
+        <div class="snapshot-sub">Apr 24 2026</div>
+      </div>
+      <div class="snapshot-cell">
+        <div class="snapshot-label">Enterprise value</div>
+        <div class="snapshot-value">$7.6B</div>
+        <div class="snapshot-sub">Net of cash</div>
+      </div>
+      <div class="snapshot-cell">
+        <div class="snapshot-label">EV / FY26 rev</div>
+        <div class="snapshot-value">5.5x</div>
+        <div class="snapshot-sub">Decel pricing</div>
+      </div>
+      <div class="snapshot-cell">
+        <div class="snapshot-label">Adj. FCF FY25</div>
+        <div class="snapshot-value">$243M</div>
+        <div class="snapshot-sub">23% margin</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="body">
+      <p>Two clusters of metrics matter. The first three are bullish — enterprise customer expansion is real, broad, and accelerating. The fourth is bearish, and it's the most important data point in this entire analysis.</p>
+    </div>
+  </div>
+
+  <div class="col-wide">
+    <div class="small-multiples">
+
+      <div class="small-mult">
+        <div class="small-mult-label">Net dollar retention</div>
+        <div class="small-mult-title">Existing customers spend more.</div>
+        <div class="small-mult-tag up">↗ Bullish</div>
+        <svg viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="60" x2="200" y2="60" class="axis-line"/>
+          <polyline points="20,42 100,18 180,12" fill="none" stroke="var(--c-ndr)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="42" r="3.5" fill="var(--c-ndr)"/>
+          <circle cx="100" cy="18" r="3.5" fill="var(--c-ndr)"/>
+          <circle cx="180" cy="12" r="4.5" fill="var(--c-ndr)" stroke="var(--paper)" stroke-width="2"/>
+          <text x="20" y="68" text-anchor="middle">'23</text>
+          <text x="100" y="68" text-anchor="middle">'24</text>
+          <text x="180" y="68" text-anchor="middle">'25</text>
+        </svg>
+        <div class="small-mult-foot">
+          <span>122%</span>
+          <span>134%</span>
+          <span class="small-mult-now ndr-c">136%</span>
+        </div>
+      </div>
+
+      <div class="small-mult">
+        <div class="small-mult-label">Customers > $10k ARR</div>
+        <div class="small-mult-title">Mid-market footprint widens.</div>
+        <div class="small-mult-tag up">↗ Bullish</div>
+        <svg viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="60" x2="200" y2="60" class="axis-line"/>
+          <polyline points="20,52 100,30 180,8" fill="none" stroke="var(--c-cust10)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="52" r="3.5" fill="var(--c-cust10)"/>
+          <circle cx="100" cy="30" r="3.5" fill="var(--c-cust10)"/>
+          <circle cx="180" cy="8" r="4.5" fill="var(--c-cust10)" stroke="var(--paper)" stroke-width="2"/>
+          <text x="20" y="68" text-anchor="middle">'23</text>
+          <text x="100" y="68" text-anchor="middle">'24</text>
+          <text x="180" y="68" text-anchor="middle">'25</text>
+        </svg>
+        <div class="small-mult-foot">
+          <span>7,233</span>
+          <span>10,517</span>
+          <span class="small-mult-now cust10-c">13,861</span>
+        </div>
+      </div>
+
+      <div class="small-mult">
+        <div class="small-mult-label">Customers > $100k ARR</div>
+        <div class="small-mult-title">Enterprise depth compounds.</div>
+        <div class="small-mult-tag up">↗ Bullish</div>
+        <svg viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="60" x2="200" y2="60" class="axis-line"/>
+          <polyline points="20,54 100,30 180,8" fill="none" stroke="var(--c-cust100)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="54" r="3.5" fill="var(--c-cust100)"/>
+          <circle cx="100" cy="30" r="3.5" fill="var(--c-cust100)"/>
+          <circle cx="180" cy="8" r="4.5" fill="var(--c-cust100)" stroke="var(--paper)" stroke-width="2"/>
+          <text x="20" y="68" text-anchor="middle">'23</text>
+          <text x="100" y="68" text-anchor="middle">'24</text>
+          <text x="180" y="68" text-anchor="middle">'25</text>
+        </svg>
+        <div class="small-mult-foot">
+          <span>630</span>
+          <span>963</span>
+          <span class="small-mult-now cust100-c">1,405</span>
+        </div>
+      </div>
+
+      <div class="small-mult">
+        <div class="small-mult-label">Gross margin</div>
+        <div class="small-mult-title">AI hosting bites in.</div>
+        <div class="small-mult-tag down">↘ Bearish</div>
+        <svg viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="60" x2="200" y2="60" class="axis-line"/>
+          <polyline points="20,8 100,22 180,52" fill="none" stroke="var(--c-margin)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="8" r="3.5" fill="var(--c-margin)"/>
+          <circle cx="100" cy="22" r="3.5" fill="var(--c-margin)"/>
+          <circle cx="180" cy="52" r="4.5" fill="var(--c-margin)" stroke="var(--paper)" stroke-width="2"/>
+          <text x="20" y="68" text-anchor="middle">'23</text>
+          <text x="100" y="68" text-anchor="middle">'24</text>
+          <text x="180" y="68" text-anchor="middle">'25</text>
+        </svg>
+        <div class="small-mult-foot">
+          <span>91%</span>
+          <span>88%</span>
+          <span class="small-mult-now margin-c">82%</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="body">
+      <p>Three of those four would be the headline of any other software IPO. The fourth is the AI signal.</p>
+
+      <div class="predict" id="margin-predict">
+        <div class="predict-q">Where do you think Figma's gross margin landed in <span class="num">FY2025</span>?</div>
+
+        <div class="predict-viz">
+          <svg viewBox="0 0 600 140" preserveAspectRatio="none" aria-hidden="true">
+            <!-- y-axis ticks -->
+            <line x1="40" y1="20" x2="580" y2="20" class="grid-line"/>
+            <line x1="40" y1="60" x2="580" y2="60" class="grid-line"/>
+            <line x1="40" y1="100" x2="580" y2="100" class="grid-line"/>
+            <line x1="40" y1="120" x2="580" y2="120" class="axis-line"/>
+            <text x="32" y="24" text-anchor="end">95%</text>
+            <text x="32" y="64" text-anchor="end">85%</text>
+            <text x="32" y="104" text-anchor="end">75%</text>
+
+            <!-- 2023 anchor (91%) -->
+            <line x1="120" y1="120" x2="120" y2="124" class="axis-line"/>
+            <text x="120" y="138" text-anchor="middle">2023</text>
+            <circle cx="120" cy="36" r="4.5" fill="var(--c-margin)"/>
+            <text x="120" y="26" text-anchor="middle" fill="var(--c-margin)" font-weight="600">91%</text>
+
+            <!-- 2024 anchor (88%) -->
+            <line x1="320" y1="120" x2="320" y2="124" class="axis-line"/>
+            <text x="320" y="138" text-anchor="middle">2024</text>
+            <circle cx="320" cy="48" r="4.5" fill="var(--c-margin)"/>
+            <text x="320" y="38" text-anchor="middle" fill="var(--c-margin)" font-weight="600">88%</text>
+
+            <!-- connecting line 23-24 -->
+            <line x1="120" y1="36" x2="320" y2="48" stroke="var(--c-margin)" stroke-width="2" stroke-linecap="round"/>
+
+            <!-- 2025 axis label, prediction marker target -->
+            <line x1="520" y1="120" x2="520" y2="124" class="axis-line"/>
+            <text x="520" y="138" text-anchor="middle" fill="var(--ink)" font-weight="600">2025</text>
+
+            <!-- prediction marker (animated by JS) -->
+            <line id="predict-line" x1="320" y1="48" x2="520" y2="60" stroke="var(--c-margin)" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round" opacity="0.6"/>
+            <circle id="predict-dot" cx="520" cy="60" r="6" fill="var(--paper)" stroke="var(--c-margin)" stroke-width="2.5"/>
+            <text id="predict-label" x="520" y="48" text-anchor="middle" fill="var(--c-margin)" font-weight="600">85%</text>
+
+            <!-- actual line (revealed) -->
+            <g id="actual-group" opacity="0">
+              <line x1="320" y1="48" x2="520" y2="84" stroke="var(--c-margin)" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="520" cy="84" r="6" fill="var(--c-margin)" stroke="var(--paper)" stroke-width="2"/>
+              <text x="540" y="88" text-anchor="start" fill="var(--c-margin)" font-weight="700">82% actual</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="predict-control">
+          <div class="predict-slider-wrap">
+            <span style="font-family: var(--mono); font-size: 11px; color: var(--ink-faint); font-weight: 500;">75%</span>
+            <input type="range" min="75" max="95" step="1" value="85" class="predict-slider" id="margin-slider" aria-label="Predicted FY2025 gross margin">
+            <span style="font-family: var(--mono); font-size: 11px; color: var(--ink-faint); font-weight: 500;">95%</span>
+            <span class="predict-value" id="margin-value">85%</span>
+          </div>
+          <button class="btn" id="margin-reveal-btn">Reveal</button>
+        </div>
+
+        <div class="predict-reveal">
+          <div class="predict-reveal-headline">
+            Actual: <strong>82%</strong>. Down from <strong>91%</strong> in 2023.
+          </div>
+          <div class="predict-reveal-body">
+            Figma's 10-K attributes the 9-point compression to "higher technical infrastructure and hosting costs related to AI and paid usage." AI monetization is not free. The question isn't whether Figma can charge for AI — it's whether it can charge enough to offset inference cost without breaking customer love.
+          </div>
+        </div>
+      </div>
+
+      <p>The <span class="margin-c">9-point compression</span> over two years is the early AI tell. <span class="ndr-c">136% net dollar retention</span> is the offset. The next two years will decide which signal compounds.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCENE 04 — SCENARIO EXPLORER ============ -->
+<section class="scene">
+  <div class="col">
+    <header class="scene-header">
+      <div class="scene-num">Scene 04 · Three roads</div>
+      <h2 class="scene-title">Bear, base, bull — and <em>what must be true.</em></h2>
+    </header>
+    <div class="body">
+      <p>The valuation argument is a scenario problem. At <span class="num">5.5x</span> EV/FY26 revenue, the market is no longer pricing Figma like a scarce 40% grower with 90% gross margins and endless seat expansion. It's pricing deceleration, AI-cost pressure, and uncertainty about the terminal model. But it isn't pricing impairment either.</p>
+      <p>Tap each scenario. The chart redraws to show the revenue path, FCF margin, multiple range, and resulting equity outcome. The <em>"what must be true"</em> column is the lens — fact-check the world against it, not against a target price.</p>
+    </div>
+  </div>
+
+  <div class="col-wide">
+    <div class="scenarios" id="scenario-explorer">
+      <div class="scenario-tabs" role="tablist">
+        <button class="scenario-tab bear" role="tab" aria-pressed="false" data-scenario="bear">
+          <div class="scenario-tab-label">Bear</div>
+          <div class="scenario-tab-headline">AI compresses seats and retention.</div>
+        </button>
+        <button class="scenario-tab base" role="tab" aria-pressed="true" data-scenario="base">
+          <div class="scenario-tab-label">Base</div>
+          <div class="scenario-tab-headline">Partial adaptation; durable but slower.</div>
+        </button>
+        <button class="scenario-tab bull" role="tab" aria-pressed="false" data-scenario="bull">
+          <div class="scenario-tab-label">Bull</div>
+          <div class="scenario-tab-headline">Agent-native canvas wins the workflow.</div>
+        </button>
+      </div>
+
+      <div class="scenario-body" id="scenario-body">
+        <div class="scenario-grid">
+          <div class="scenario-chart-wrap">
+            <div class="scenario-chart-label">Revenue path · 2025 → 2028 ($B)</div>
+            <div class="scenario-chart" id="scenario-chart"></div>
+            <div class="scenario-key">
+              <span><span class="swatch bear"></span>Bear</span>
+              <span><span class="swatch base"></span>Base</span>
+              <span><span class="swatch bull"></span>Bull</span>
+            </div>
+          </div>
+
+          <div class="scenario-stats">
+            <div class="stat-row">
+              <div class="stat-label">2028 revenue</div>
+              <div class="stat-value" id="stat-revenue">$2.2 – 2.5B</div>
+              <div class="stat-sub" id="stat-revenue-sub">High-teens / low-20s growth</div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label">FCF margin</div>
+              <div class="stat-value" id="stat-fcf">18 – 23%</div>
+              <div class="stat-sub" id="stat-fcf-sub">Recovery as AI costs absorb</div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label">EV / revenue multiple</div>
+              <div class="stat-value" id="stat-multiple">6 – 9x</div>
+              <div class="stat-sub" id="stat-multiple-sub">Mature high-quality SaaS</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scenario-bottom">
+          <div class="scenario-must">
+            <h4>What must be true</h4>
+            <ul id="scenario-must-list"></ul>
+          </div>
+          <div class="scenario-equity">
+            <h4>2-3 year equity outcome</h4>
+            <div class="equity-headline" id="equity-headline">+50% to +150%</div>
+            <div class="equity-detail" id="equity-detail">From a $9.2B market cap base. Figma stays the design source of truth, AI credits become modest incremental revenue, gross margin stabilizes, and NDR holds above 120.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="body">
+      <p>The honest read: today's price doesn't demand the bull case. It demands the base case to prove out within four to six quarters. The first measurement window is <strong>Q1 2026 earnings on May 14, 2026</strong> — the first read after AI-credit enforcement began in March.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCENE 05 — COMPETITIVE ============ -->
+<section class="scene">
+  <div class="col">
+    <header class="scene-header">
+      <div class="scene-num">Scene 05 · Five attack surfaces</div>
+      <h2 class="scene-title">Figma is not vulnerable to <em>Adobe.</em></h2>
+    </header>
+    <div class="body">
+      <p>Figma already won that fight. The pressure is from AI-native tools attacking different parts of the design-to-code chain — and from model providers themselves, who increasingly want to own visual creation rather than power it.</p>
+      <p>Open each row to see how it attacks, how Figma defends, and what I think.</p>
+    </div>
+  </div>
+
+  <div class="col-wide">
+    <div class="compete">
+
+      <div class="compete-row">
+        <button class="compete-head" aria-expanded="false">
+          <div class="compete-class">Legacy design incumbents</div>
+          <div class="compete-examples">Adobe · Sketch · InVision</div>
+          <div class="compete-toggle">+</div>
+        </button>
+        <div class="compete-detail">
+          <div class="compete-detail-grid">
+            <div class="compete-side attack">
+              <h5>How they attack</h5>
+              <p>Brand, Creative Suite distribution, existing designer relationships. Adobe's bundle is still the default in agencies and education.</p>
+            </div>
+            <div class="compete-side defense">
+              <h5>Figma's defense</h5>
+              <p>Already won most of collaborative interface design. The Adobe deal was abandoned over regulatory concerns; Adobe XD never recovered as a credible alternative.</p>
+            </div>
+          </div>
+          <div class="compete-view">Not the scariest threat. The fight here was decided pre-AI.</div>
+        </div>
+      </div>
+
+      <div class="compete-row">
+        <button class="compete-head" aria-expanded="false">
+          <div class="compete-class">AI-native app builders</div>
+          <div class="compete-examples">Lovable · v0 · Replit · Bolt</div>
+          <div class="compete-toggle">+</div>
+        </button>
+        <div class="compete-detail">
+          <div class="compete-detail-grid">
+            <div class="compete-side attack">
+              <h5>How they attack</h5>
+              <p>Prompt-to-app, prompt-to-prototype, working code, deployment. They absorb the incremental work that would have grown Figma's seat count.</p>
+            </div>
+            <div class="compete-side defense">
+              <h5>Figma's defense</h5>
+              <p>Owns design-system context, cross-functional review, and enterprise governance. Make is Figma's bet that those advantages travel into the prompt-to-app workflow.</p>
+            </div>
+          </div>
+          <div class="compete-view">Biggest threat to incremental prototype volume — the loss is invisible because it's work that never enters Figma at all.</div>
+        </div>
+      </div>
+
+      <div class="compete-row">
+        <button class="compete-head" aria-expanded="false">
+          <div class="compete-class">AI coding agents</div>
+          <div class="compete-examples">Cursor · Claude Code · GitHub Copilot · Windsurf</div>
+          <div class="compete-toggle">+</div>
+        </button>
+        <div class="compete-detail">
+          <div class="compete-detail-grid">
+            <div class="compete-side attack">
+              <h5>How they attack</h5>
+              <p>Engineers iterate UI directly in code. Visual editors move into the IDE. Cursor's "one agent across every surface" — GitHub, Slack, Linear, JetBrains — is uncomfortably close to Figma's strategic territory.</p>
+            </div>
+            <div class="compete-side defense">
+              <h5>Figma's defense</h5>
+              <p>The Dev Mode MCP server feeds design context into agents. Done well, Figma becomes the system of record for visual context that agents need; done poorly, it's the artifact agents stop reading.</p>
+            </div>
+          </div>
+          <div class="compete-view">The most important long-term platform risk. If MCP works, Figma becomes infrastructure. If it doesn't, Figma becomes a file format.</div>
+        </div>
+      </div>
+
+      <div class="compete-row">
+        <button class="compete-head" aria-expanded="false">
+          <div class="compete-class">Model and platform owners</div>
+          <div class="compete-examples">Anthropic · OpenAI · Google · Microsoft</div>
+          <div class="compete-toggle">+</div>
+        </button>
+        <div class="compete-detail">
+          <div class="compete-detail-grid">
+            <div class="compete-side attack">
+              <h5>How they attack</h5>
+              <p>Agents may become the workspace. Claude Design (April 2026) shows model providers want to own visual creation, not merely power it. The chat window becomes the canvas.</p>
+            </div>
+            <div class="compete-side defense">
+              <h5>Figma's defense</h5>
+              <p>Stays neutral across models. Becomes the enterprise system of record that Anthropic, OpenAI, and Google all integrate into — rather than competing with each.</p>
+            </div>
+          </div>
+          <div class="compete-view">Strategic risk if model UIs absorb collaboration. The neutrality argument is real but unproven.</div>
+        </div>
+      </div>
+
+      <div class="compete-row">
+        <button class="compete-head" aria-expanded="false">
+          <div class="compete-class">Open-source and internal tooling</div>
+          <div class="compete-examples">Penpot · Storybook · shadcn · design tokens · internal agents</div>
+          <div class="compete-toggle">+</div>
+        </button>
+        <div class="compete-detail">
+          <div class="compete-detail-grid">
+            <div class="compete-side attack">
+              <h5>How they attack</h5>
+              <p>Lower price, open file formats, code-native design systems. Engineering-led teams increasingly say the source of truth is Storybook, not the canvas.</p>
+            </div>
+            <div class="compete-side defense">
+              <h5>Figma's defense</h5>
+              <p>Collaboration depth, ecosystem, enterprise admin, plugin community, embedded workflow memory. Hard to recreate; harder to switch off.</p>
+            </div>
+          </div>
+          <div class="compete-view">Real pressure in cost-conscious or engineering-led teams. The bigger risk isn't Penpot — it's that code-native workflows make the canvas less central.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCENE 06 — STORY CARD ============ -->
+<section class="scene">
+  <div class="col">
+    <header class="scene-header">
+      <div class="scene-num">Scene 06 · The story card</div>
+      <h2 class="scene-title">Watch the signals, <em>not the headlines.</em></h2>
+    </header>
+    <div class="body">
+      <p>The story-card method: name the qualitative change you're betting on, list the observable signals that would say it's working, and the tripwires that would say it's breaking. Watch the signals after they're set, not before.</p>
+    </div>
+  </div>
+
+  <div class="col-wide">
+    <div class="story-card">
+      <div class="tells">
+        <div class="tells-tag">↗ Tells the story is working</div>
+        <h4>Signals to confirm Figma is becoming the agent-native canvas.</h4>
+        <ol class="signal-list">
+          <li><span class="signal-num">01</span><span>AI monetization works after March 2026 enforcement: paid credit add-ons grow without visible churn.</span></li>
+          <li><span class="signal-num">02</span><span>NDR stays above ~125% despite seat-compression fears.</span></li>
+          <li><span class="signal-num">03</span><span>Make weekly usage keeps growing post-novelty; users also remain active in Design and Dev Mode.</span></li>
+          <li><span class="signal-num">04</span><span>Dev Mode / MCP becomes a workflow, not a demo, inside Cursor, Claude Code, and Copilot.</span></li>
+          <li><span class="signal-num">05</span><span>Gross margin stabilizes around or above the low-80s while AI usage rises.</span></li>
+          <li><span class="signal-num">06</span><span>>$100k and >$1M customer counts keep growing materially.</span></li>
+          <li><span class="signal-num">07</span><span>The best AI-native product teams still treat Figma as the source of truth.</span></li>
+        </ol>
+      </div>
+      <div class="tripwires">
+        <div class="tripwires-tag">↘ Tripwires it's breaking</div>
+        <h4>Signals to abandon the thesis and step out of the position.</h4>
+        <ol class="signal-list">
+          <li><span class="signal-num">01</span><span>NDR falls below 120% faster than management frames as normal maturation.</span></li>
+          <li><span class="signal-num">02</span><span>AI-credit enforcement creates visible backlash, downgrades, or procurement pushback.</span></li>
+          <li><span class="signal-num">03</span><span>Gross margin falls below the mid/high-70s with no path to offsetting AI revenue.</span></li>
+          <li><span class="signal-num">04</span><span>Make grows but migrates users toward Replit, Lovable, v0, Cursor, or Claude.</span></li>
+          <li><span class="signal-num">05</span><span>Dev Mode / MCP stays a cool integration but doesn't drive paid Dev seats.</span></li>
+          <li><span class="signal-num">06</span><span>Designers and engineers say the source of truth is now code or Storybook.</span></li>
+          <li><span class="signal-num">07</span><span>Founder selling expands materially or product cadence slows.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="body">
+      <div class="callout">
+        <div class="callout-label">Catalyst window</div>
+        <div class="callout-body"><strong>Q1 2026 earnings · May 14, 2026.</strong> First read after AI-credit enforcement began. Followed by Q2/Q3 renewal commentary as customers experience credit limits.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCENE 07 — VERDICT ============ -->
+<section class="scene">
+  <div class="col">
+    <header class="scene-header">
+      <div class="scene-num">Scene 07 · The verdict</div>
+      <h2 class="scene-title">Founder, capital, customers — <em>thesis still pending.</em></h2>
+    </header>
+    <div class="body">
+      <p>Six dimensions, scored. Founder-led quality and financial resilience are the load-bearing strengths. Pricing-power durability is the load-bearing question.</p>
+    </div>
+
+    <div class="scorecard" id="scorecard">
+      <div class="score-row" data-score="8.5"><div class="score-label">Founder-led quality</div><div class="score-bar"><div class="score-fill high"></div></div><div class="score-num">8.5</div></div>
+      <div class="score-row" data-score="8.0"><div class="score-label">Financial resilience</div><div class="score-bar"><div class="score-fill high"></div></div><div class="score-num">8.0</div></div>
+      <div class="score-row" data-score="7.5"><div class="score-label">AI upside</div><div class="score-bar"><div class="score-fill high"></div></div><div class="score-num">7.5</div></div>
+      <div class="score-row" data-score="7.0"><div class="score-label">AI resilience</div><div class="score-bar"><div class="score-fill mid"></div></div><div class="score-num">7.0</div></div>
+      <div class="score-row" data-score="7.0"><div class="score-label">Valuation attractiveness</div><div class="score-bar"><div class="score-fill mid"></div></div><div class="score-num">7.0</div></div>
+      <div class="score-row" data-score="6.5"><div class="score-label">Pricing-power durability</div><div class="score-bar"><div class="score-fill mid"></div></div><div class="score-num">6.5</div></div>
+    </div>
+
+    <div class="bucket">
+      <div class="bucket-arrow">
+        <span class="bucket-tag now">Today · Bucket 2</span>
+        <span class="bucket-arrow-glyph">→</span>
+        <span class="bucket-tag future">Bucket 3 if</span>
+      </div>
+      <h4>Figma becomes Bucket 3 only if evidence shows that <em>agents need Figma</em> — rather than merely that Figma added agents.</h4>
+      <ul class="bucket-criteria">
+        <li>Agents reliably use Figma design systems, components, and version history as production context.</li>
+        <li>AI credits become a material, high-retention revenue stream — not a friction surface.</li>
+        <li>Dev Mode / MCP becomes an enterprise-standard workflow for code-to-canvas and back.</li>
+        <li>Make expands PM, founder, engineer, and marketer usage without cannibalizing core design seats.</li>
+        <li>Gross margin stabilizes despite rising AI usage.</li>
+        <li>AI-native product teams still treat Figma as the shared source of truth, not a legacy artifact repository.</li>
+      </ul>
+    </div>
+
+    <div class="verdict">
+      <div class="verdict-row">
+        <div class="verdict-q">Likely to win in an AI-first world?</div>
+        <div class="verdict-a"><strong>Survivor with a credible winner path.</strong> Figma has the founder, customer love, enterprise footprint, cash, and product velocity to adapt. It must prove AI expands monetizable workflow volume faster than it compresses human seats.</div>
+      </div>
+      <div class="verdict-row">
+        <div class="verdict-q">Is the market repricing correctly?</div>
+        <div class="verdict-a">It clearly overreacted at the IPO peak. Today, it's <strong>partly overreacting</strong> versus business quality, but <strong>correctly repricing the risk</strong> that seat-based SaaS economics may not translate into the AI era.</div>
+      </div>
+      <div class="verdict-row">
+        <div class="verdict-q">Core, watchlist, trade, or avoid?</div>
+        <div class="verdict-a"><strong>High-priority watchlist; possible starter position.</strong> Becomes core only after AI usage monetization, NDR durability, and Dev Mode / MCP adoption all prove out.</div>
+      </div>
+      <div class="verdict-row">
+        <div class="verdict-q">What would force aggressive buying?</div>
+        <div class="verdict-a">Post-March 2026 evidence that AI credits expand revenue without backlash, NDR holds above ~125%, Make is retained and paid, Dev Mode / MCP drives developer-agent workflow, and gross margin stabilizes while AI usage grows.</div>
+      </div>
+      <div class="verdict-row">
+        <div class="verdict-q">What would force selling?</div>
+        <div class="verdict-a">NDR breaks below 120%; AI-credit pricing creates churn; gross margin keeps deteriorating; Make loses to Replit / Lovable / v0 / Cursor; Figma stops being the product-design source of truth in AI-native teams; founder alignment deteriorates.</div>
+      </div>
+    </div>
+
+    <p class="pull">An excellent founder-led company, real customer love, strong financial base, credible AI strategy — but still a hybrid transition story with unresolved pricing-model risk.</p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="col">
+    <h5>About this note</h5>
+    <p>An equity research note rendered as an explorable. Numbers are sourced from Figma's FY2025 10-K, Q4 2025 earnings call, the 2026 proxy, the company's pricing page, and quoted commentary from management. Stock price and market cap reference Apr 24, 2026.</p>
+
+    <div class="footer-rule"></div>
+
+    <p class="disclaimer">This is an opinionated reading of the available evidence, not investment advice. Numbers can be checked against the cited filings; opinions are mine, and I'm wrong sometimes. Do your own work before acting on any of this.</p>
+
+    <p style="margin-top: 24px; font-size: 11px;">Source: <code>analysis.md</code> · Built with <code>/explorable</code></p>
+  </div>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  // ============ PROGRESS BAR ============
+  const progress = document.getElementById('progress');
+  function updateProgress() {
+    const h = document.documentElement;
+    const scrolled = h.scrollTop;
+    const total = h.scrollHeight - h.clientHeight;
+    progress.style.width = (total > 0 ? (scrolled / total) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // ============ PREDICT-THEN-REVEAL ============
+  const slider = document.getElementById('margin-slider');
+  const valueLabel = document.getElementById('margin-value');
+  const revealBtn = document.getElementById('margin-reveal-btn');
+  const predictWrap = document.getElementById('margin-predict');
+  const predictLine = document.getElementById('predict-line');
+  const predictDot = document.getElementById('predict-dot');
+  const predictLabel = document.getElementById('predict-label');
+  const actualGroup = document.getElementById('actual-group');
+
+  // Maps margin% to SVG y. 95% -> y=20, 75% -> y=100. Linear.
+  function marginToY(pct) {
+    return 20 + ((95 - pct) / 20) * 80;
+  }
+
+  function updatePrediction() {
+    const v = parseInt(slider.value, 10);
+    valueLabel.textContent = v + '%';
+    const y = marginToY(v);
+    predictDot.setAttribute('cy', y);
+    predictLine.setAttribute('y2', y);
+    predictLabel.setAttribute('y', y - 12);
+    predictLabel.textContent = v + '%';
+  }
+
+  slider.addEventListener('input', updatePrediction);
+  updatePrediction();
+
+  revealBtn.addEventListener('click', function() {
+    predictWrap.classList.add('revealed');
+    actualGroup.style.transition = 'opacity 0.8s ease-out';
+    actualGroup.style.opacity = '1';
+    revealBtn.disabled = true;
+    revealBtn.textContent = 'Revealed';
+  });
+
+  // ============ SCENARIO EXPLORER ============
+  const scenarioData = {
+    bear: {
+      label: 'Bear',
+      headline: 'AI compresses seats and retention.',
+      revenue: { y2025: 1.06, y2026: 1.37, y2027: 1.55, y2028: 1.81 },
+      revenueRange: '$1.8 – 2.0B',
+      revenueSub: 'Falls to low-teens after 2026',
+      fcf: '10 – 15%',
+      fcfSub: 'AI cost & price pressure persist',
+      multiple: '3 – 5x',
+      multipleSub: 'Or low-20s FCF multiple',
+      equity: '−35% to +20%',
+      equityDetail: 'Make is a novelty, AI credits create backlash, NDR falls toward 110–115%, and developers bypass Figma for code-native workflows.',
+      mustBeTrue: [
+        'Make fails to retain post-novelty.',
+        'AI credit enforcement triggers visible procurement pushback.',
+        'NDR falls toward 110–115%.',
+        'Developers route around the canvas in Cursor and Claude Code.'
+      ]
+    },
+    base: {
+      label: 'Base',
+      headline: 'Partial adaptation; durable but slower.',
+      revenue: { y2025: 1.06, y2026: 1.37, y2027: 1.69, y2028: 2.35 },
+      revenueRange: '$2.2 – 2.5B',
+      revenueSub: 'High-teens / low-20s growth',
+      fcf: '18 – 23%',
+      fcfSub: 'Recovery as AI costs absorb',
+      multiple: '6 – 9x',
+      multipleSub: 'Mature high-quality SaaS',
+      equity: '+50% to +150%',
+      equityDetail: 'From a $9.2B base. Figma stays the design source of truth, AI credits become modest incremental revenue, gross margin stabilizes, and NDR stays above 120%.',
+      mustBeTrue: [
+        'Figma remains the design source of truth in most teams.',
+        'AI credits become modest incremental revenue without backlash.',
+        'Gross margin stabilizes around the low-80s.',
+        'NDR stays above 120%.'
+      ]
+    },
+    bull: {
+      label: 'Bull',
+      headline: 'Agent-native canvas wins the workflow.',
+      revenue: { y2025: 1.06, y2026: 1.37, y2027: 1.81, y2028: 3.0 },
+      revenueRange: '$2.8 – 3.2B',
+      revenueSub: '25–30% growth sustained',
+      fcf: '25 – 30%',
+      fcfSub: 'Usage monetization scales',
+      multiple: '9 – 13x',
+      multipleSub: 'Scarce AI-platform premium',
+      equity: '+150% to +350%',
+      equityDetail: 'Figma becomes the standard visual control plane for human-plus-agent product creation. Make, Dev Mode, MCP, AI credits, and design-system governance all compound.',
+      mustBeTrue: [
+        'Agents reliably use Figma design systems as production context.',
+        'AI credits scale into a material, high-retention revenue stream.',
+        'Dev Mode / MCP becomes the enterprise default for code-to-canvas.',
+        'Make expands without cannibalizing design seats.'
+      ]
+    }
+  };
+
+  const tabs = document.querySelectorAll('.scenario-tab');
+  const chartEl = document.getElementById('scenario-chart');
+  const explorer = document.getElementById('scenario-explorer');
+  let activeScenario = 'base';
+
+  function renderScenarioChart(active) {
+    const w = 480, h = 280;
+    const padL = 38, padR = 14, padT = 12, padB = 30;
+    const innerW = w - padL - padR;
+    const innerH = h - padT - padB;
+
+    // y range fixed to fit all scenarios
+    const yMin = 1.0, yMax = 3.2;
+    const xMin = 2025, xMax = 2028;
+
+    function xPos(year) {
+      return padL + ((year - xMin) / (xMax - xMin)) * innerW;
+    }
+    function yPos(rev) {
+      return padT + (1 - (rev - yMin) / (yMax - yMin)) * innerH;
+    }
+
+    let svg = '';
+    svg += '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="xMidYMid meet" aria-label="Revenue scenarios chart">';
+
+    // Grid lines
+    [1.0, 1.5, 2.0, 2.5, 3.0].forEach(function(y) {
+      const yp = yPos(y);
+      svg += '<line x1="' + padL + '" y1="' + yp + '" x2="' + (w - padR) + '" y2="' + yp + '" class="grid-line"/>';
+      svg += '<text x="' + (padL - 8) + '" y="' + (yp + 4) + '" text-anchor="end">$' + y.toFixed(1) + 'B</text>';
+    });
+
+    // X-axis
+    svg += '<line x1="' + padL + '" y1="' + (h - padB) + '" x2="' + (w - padR) + '" y2="' + (h - padB) + '" class="axis-line"/>';
+    [2025, 2026, 2027, 2028].forEach(function(year) {
+      const xp = xPos(year);
+      svg += '<line x1="' + xp + '" y1="' + (h - padB) + '" x2="' + xp + '" y2="' + (h - padB + 4) + '" class="axis-line"/>';
+      svg += '<text x="' + xp + '" y="' + (h - padB + 18) + '" text-anchor="middle">' + year + '</text>';
+    });
+
+    // Draw each scenario line
+    ['bear', 'base', 'bull'].forEach(function(key) {
+      const d = scenarioData[key].revenue;
+      const isActive = (key === active);
+      const opacity = isActive ? 1 : 0.22;
+      const strokeWidth = isActive ? 3 : 1.5;
+      const color = 'var(--' + key + ')';
+      const points = [
+        [xPos(2025), yPos(d.y2025)],
+        [xPos(2026), yPos(d.y2026)],
+        [xPos(2027), yPos(d.y2027)],
+        [xPos(2028), yPos(d.y2028)]
+      ];
+      const pathD = 'M ' + points.map(function(p) { return p[0] + ',' + p[1]; }).join(' L ');
+      svg += '<path d="' + pathD + '" stroke="' + color + '" stroke-width="' + strokeWidth + '" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="' + opacity + '"/>';
+
+      if (isActive) {
+        points.forEach(function(p, i) {
+          const r = (i === points.length - 1) ? 6 : 4;
+          svg += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" fill="' + color + '" stroke="var(--paper)" stroke-width="2"/>';
+        });
+        // 2028 endpoint label
+        const last = points[points.length - 1];
+        const val = scenarioData[key].revenue.y2028;
+        svg += '<text x="' + (last[0] - 10) + '" y="' + (last[1] - 14) + '" text-anchor="end" fill="' + color + '" font-weight="700" font-size="13">$' + val.toFixed(2) + 'B</text>';
+      }
+    });
+
+    // 2026 guide annotation (shared across scenarios)
+    const guideX = xPos(2026);
+    const guideY = yPos(1.37);
+    svg += '<circle cx="' + guideX + '" cy="' + guideY + '" r="3" fill="var(--ink)"/>';
+    svg += '<text x="' + (guideX - 6) + '" y="' + (guideY + 18) + '" text-anchor="end" font-size="10">FY26 guide</text>';
+
+    svg += '</svg>';
+    chartEl.innerHTML = svg;
+  }
+
+  function selectScenario(key) {
+    activeScenario = key;
+    const data = scenarioData[key];
+    tabs.forEach(function(t) {
+      t.setAttribute('aria-pressed', t.dataset.scenario === key ? 'true' : 'false');
+    });
+
+    document.getElementById('stat-revenue').textContent = data.revenueRange;
+    document.getElementById('stat-revenue-sub').textContent = data.revenueSub;
+    document.getElementById('stat-fcf').textContent = data.fcf;
+    document.getElementById('stat-fcf-sub').textContent = data.fcfSub;
+    document.getElementById('stat-multiple').textContent = data.multiple;
+    document.getElementById('stat-multiple-sub').textContent = data.multipleSub;
+
+    document.getElementById('equity-headline').textContent = data.equity;
+    document.getElementById('equity-detail').textContent = data.equityDetail;
+
+    const mustList = document.getElementById('scenario-must-list');
+    mustList.innerHTML = data.mustBeTrue.map(function(item) { return '<li>' + item + '</li>'; }).join('');
+
+    explorer.classList.remove('bear-active', 'base-active', 'bull-active');
+    explorer.classList.add(key + '-active');
+
+    renderScenarioChart(key);
+  }
+
+  tabs.forEach(function(t) {
+    t.addEventListener('click', function() { selectScenario(t.dataset.scenario); });
+  });
+
+  selectScenario('base');
+
+  // ============ COMPETITIVE LANDSCAPE ACCORDION ============
+  document.querySelectorAll('.compete-row').forEach(function(row, i) {
+    const head = row.querySelector('.compete-head');
+    head.addEventListener('click', function() {
+      const isOpen = row.classList.contains('open');
+      // Allow multiple open simultaneously — better for comparison
+      row.classList.toggle('open', !isOpen);
+      head.setAttribute('aria-expanded', !isOpen);
+    });
+  });
+
+  // ============ SCORECARD — animate on scroll-in ============
+  const scoreObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.score-row').forEach(function(row) {
+          const score = parseFloat(row.dataset.score);
+          const pct = (score / 10) * 100;
+          row.querySelector('.score-fill').style.width = pct + '%';
+        });
+        scoreObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const scorecard = document.getElementById('scorecard');
+  if (scorecard) scoreObserver.observe(scorecard);
+
+  // ============ SCENARIO AUTO-PREVIEW on first scroll-in ============
+  const sceneObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        // brief preview: bear → bull → base
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          sceneObserver.unobserve(e.target);
+          return;
+        }
+        setTimeout(function() { selectScenario('bear'); }, 400);
+        setTimeout(function() { selectScenario('bull'); }, 1500);
+        setTimeout(function() { selectScenario('base'); }, 2600);
+        sceneObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+
+  if (explorer) sceneObserver.observe(explorer);
+
+  // ============ KEYBOARD: arrow keys between scenes ============
+  const scenes = Array.from(document.querySelectorAll('.scene, .hero'));
+  document.addEventListener('keydown', function(e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
+    let dir = 0;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') dir = 1;
+    if (e.key === 'ArrowUp' || e.key === 'PageUp') dir = -1;
+    if (!dir) return;
+    e.preventDefault();
+    const y = window.scrollY + window.innerHeight / 3;
+    let target;
+    if (dir === 1) {
+      target = scenes.find(function(s) { return s.offsetTop > y + 10; });
+    } else {
+      target = scenes.slice().reverse().find(function(s) { return s.offsetTop < y - 10; });
+    }
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+})();
+</script>
+
+</body>
+</html>
